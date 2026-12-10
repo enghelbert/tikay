@@ -264,3 +264,6 @@ label.campo { display: block; margin: 14px 0 0; font-weight: 600; font-size: .88
   #cartel img { margin: 24px auto; width: 380px; }
 }
 #cartel { display: none; }
+
+/* Usuarios sin permiso de admin */
+body.no-admin .solo-admin { display: none !important; }

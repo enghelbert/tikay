@@ -23,6 +23,18 @@ Trae dos emprendedoras de ejemplo (**Rosa**, limpieza, y **Juana**, cocina). Tod
 
 > No abras el archivo con doble clic: usa Live Server o la versión publicada.
 
+## Usuarios y contraseñas
+
+No hay registro público: solo el administrador crea cuentas (Ajustes → Usuarios → Crear usuario).
+
+| Usuario | Contraseña | Qué ve |
+|---|---|---|
+| `admin` | `tikay2026` | Todo: usuarios, negocios, claves de IA, soporte y respaldo |
+| `rosa` | `rosa123` | Solo su negocio de limpieza |
+| `juana` | `juana123` | Solo su negocio de cocina |
+
+Cambia la contraseña del admin al entrar (Ajustes → Mi cuenta → Cambiar contraseña). Los usuarios se guardan en el navegador donde se crean.
+
 ## 2. Voz e IA gratis (opcional, 3 min)
 
 Sin claves la voz ya funciona con el reconocimiento de Chrome. Con claves entiende mejor y traduce solo.
@@ -62,6 +74,10 @@ Mantén presionado el botón verde, habla y suelta. Ejemplos:
 - «Agrega limpieza de alfombras, 40 soles, sábados y domingos»
 - «Tengo pedido el sábado con la señora Ana a las 9, 80 soles»
 - «¿Cuánto gané este mes?»
+- «Ver mis pedidos», «Muestra mi QR», «Abre mi página», «Ajustes»
+- «La señora Ana ya me pagó», «Cancela el pedido de Ana»
+- «Cerrar sesión» o «Salir de la aplicación»
+- «Ayuda» (muestra lo que puede decir)
 
 Se abre el formulario ya lleno; ella corrige y toca **✅ Confirmar**. Al tocar un servicio salen **Editar** y **Eliminar** (eliminar pide confirmar otra vez).
 

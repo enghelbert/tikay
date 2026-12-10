@@ -119,11 +119,12 @@ Hoy es ${TK.DIAS[(hoy.getDay() + 6) % 7]} ${TK.hoyISO(hoy)}. Ella habla en caste
 Sus servicios: ${JSON.stringify(perfil.servicios.map(s => ({ id: s.id, nombre: s.nombre, precio: s.precio, unidad: s.unidad })))}
 Sus pedidos: ${JSON.stringify(perfil.pedidos.map(p => ({ id: p.id, cliente: p.cliente, fecha: p.fecha, hora: p.hora, servicio: p.servicio, monto: p.monto, estado: p.estado })))}
 Convierte lo que dice en JSON con esta forma exacta:
-{"accion":"agregar_servicio|editar_servicio|eliminar_servicio|agregar_pedido|editar_pedido|consulta",
+{"accion":"agregar_servicio|editar_servicio|eliminar_servicio|agregar_pedido|editar_pedido|marcar_pagado|eliminar_pedido|navegar|abrir_pagina|compartir_qr|imprimir_cartel|cerrar_sesion|ayuda|consulta",
+ "vista":"servicios|pedidos|qr|ajustes (solo si accion es navegar o consulta)",
  "servicio":{"id":"id existente si edita o elimina","nombre":"","precio":0,"unidad":"${TK.UNIDADES.join('|')}","incluye":"","dias":["lunes"],"zona":""},
  "pedido":{"id":"id existente si edita","cliente":"","telefono":"","fecha":"AAAA-MM-DD","hora":"HH:MM","servicio":"nombre del servicio","monto":0,"direccion":"","nota":"","estado":"pendiente|hecho|pagado"},
  "respuesta":"frase corta, cálida y simple en castellano para leérsela en voz alta"}
-Reglas: "tengo pedido/cita/trabajo/reserva" = agregar_pedido. "agrega/nuevo servicio/ofrezco" = agregar_servicio. Si no dice el monto del pedido, usa el precio del servicio. Fechas relativas (sábado, mañana) conviértelas a fecha real futura. Días siempre en minúscula y con tilde. En consulta, responde con datos de sus pedidos (cuántos, cuánto ganó, qué tiene mañana). Deja vacío lo que no dijo.`;
+Reglas: "salir/cerrar sesión/salir de la aplicación" = cerrar_sesion. "ver/abre/muéstrame mis pedidos, mi agenda" = navegar con vista pedidos; "mis servicios" = navegar servicios; "mi QR/código" = navegar qr; "ajustes/configuración" = navegar ajustes. "abre mi página" = abrir_pagina. "comparte mi QR/página" = compartir_qr. "imprime mi cartel" = imprimir_cartel. "ya me pagó X / X ya pagó" = marcar_pagado con el id del pedido. "cancela/borra el pedido de X" = eliminar_pedido con su id. "qué puedo decir/ayuda" = ayuda. Preguntas sobre pedidos o ganancias = consulta con vista pedidos. "tengo pedido/cita/trabajo/reserva" = agregar_pedido. "agrega/nuevo servicio/ofrezco" = agregar_servicio. Si no dice el monto del pedido, usa el precio del servicio. Fechas relativas (sábado, mañana) conviértelas a fecha real futura. Días siempre en minúscula y con tilde. En consulta, responde con datos de sus pedidos (cuántos, cuánto ganó, qué tiene mañana). Deja vacío lo que no dijo.`;
     return this.json(sistema, texto);
   },
 
@@ -178,7 +179,25 @@ function fechaDe(t) {
 }
 function reglasSimples(texto, perfil) {
   const t = texto.toLowerCase().trim();
+  const n = sinTilde(t);
   const nums = numeros(t);
+  if (/\b(salir|cerrar sesion|cierra sesion|cerrar la sesion)\b/.test(n)) return { accion: 'cerrar_sesion', respuesta: 'Hasta luego.' };
+  if (/ayuda|que puedo decir|que puedo hacer/.test(n)) return { accion: 'ayuda' };
+  if (/(ya )?(me )?pago|ya pago|pagado/.test(n) && !/tengo/.test(n)) {
+    const x = perfil.pedidos.find(p => p.estado !== 'pagado' && n.includes(sinTilde(p.cliente.toLowerCase().replace(/^se[nñ]ora?\s+|^se[nñ]or\s+/, '')).split(' ')[0]));
+    return { accion: 'marcar_pagado', pedido: x ? { id: x.id } : {}, respuesta: x ? `Listo, ${x.cliente} ya pagó.` : 'No encontré ese pedido.' };
+  }
+  if (/(cancela|borra|elimina).*(pedido|cita)/.test(n)) {
+    const x = perfil.pedidos.find(p => n.includes(sinTilde(p.cliente.toLowerCase().replace(/^se[nñ]ora?\s+|^se[nñ]or\s+/, '')).split(' ')[0]));
+    return { accion: 'eliminar_pedido', pedido: x ? { id: x.id } : {} };
+  }
+  if (/(abre|abrir|muestra|ver) mi pagina/.test(n)) return { accion: 'abrir_pagina', respuesta: 'Abriendo su página.' };
+  if (/imprim/.test(n)) return { accion: 'imprimir_cartel' };
+  if (/compart/.test(n)) return { accion: 'compartir_qr' };
+  if (/^(ver|abre|abrir|muestra|muestrame|ir a|ve a|vamos a|mis|mi)\b/.test(n) || /^(pedidos|agenda|servicios|ajustes|configuracion|qr)$/.test(n)) {
+    const vista = /pedido|agenda|cita/.test(n) ? 'pedidos' : /servicio/.test(n) ? 'servicios' : /qr|codigo|cartel/.test(n) ? 'qr' : /ajuste|configura|cuenta/.test(n) ? 'ajustes' : '';
+    if (vista) return { accion: 'navegar', vista, respuesta: '' };
+  }
   if (/pedido|reserva|cita|trabajo el|me (llamo|llamó)|tengo/.test(t)) {
     const mc = t.match(/(?:con\s+)?(?:la\s+|el\s+)?((?:se[nñ]ora|se[nñ]or|don|do[nñ]a)\s+[a-záéíóúñ]+)/) || t.match(/con\s+(?:la\s+|el\s+)?([a-záéíóúñ]+)/);
     const cli = mc ? mc[1] : '';
@@ -196,7 +215,7 @@ function reglasSimples(texto, perfil) {
       respuesta: 'Revise su pedido y toque Confirmar.'
     };
   }
-  if (/cu[aá]nto|qu[eé] tengo|cu[aá]ntos/.test(t)) return { accion: 'consulta', respuesta: TK.resumenVoz(perfil) };
+  if (/cu[aá]nto|qu[eé] tengo|cu[aá]ntos/.test(t)) return { accion: 'consulta', vista: 'pedidos', respuesta: TK.resumenVoz(perfil) };
   const unidad = TK.UNIDADES.find(u => sinTilde(t).includes(sinTilde(u))) || 'trabajo';
   const nombre = t.replace(/^(agrega|agregar|añade|añadir|nuevo servicio|ofrezco)\s*/, '').split(/,|\d| a | por | soles/)[0].trim();
   return {

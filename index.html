@@ -27,28 +27,17 @@
       </ul>
     </div>
     <div class="form">
-      <h2>Crear mi cuenta</h2>
-      <p class="muted">Solo toma un minuto. Puedes cambiar todo después en Ajustes.</p>
-      <label class="campo">Nombre completo<input id="r-nombre" autocomplete="name" placeholder="Ej. Rosa Quispe"></label>
-      <label class="campo">¿Qué servicio ofreces?
-        <select id="r-rubro">
-          <option value="limpieza">Limpieza</option>
-          <option value="cocina">Cocina</option>
-          <option value="ambos">Limpieza y cocina</option>
-        </select>
-      </label>
-      <label class="campo">Número de WhatsApp<input id="r-whatsapp" inputmode="tel" autocomplete="tel" placeholder="987 654 321">
-        <div class="ayuda">Aquí te llegarán las reservas de tus clientes.</div></label>
-      <label class="campo">Zonas donde trabajas<input id="r-zona" placeholder="Ej. Wanchaq, San Sebastián"></label>
-      <label class="campo">¿Cómo te pagan?
-        <select id="r-pago"><option>Yape</option><option>Plin</option><option>Yape y Plin</option><option value="">Solo efectivo</option></select>
-      </label>
-      <div class="acciones">
-        <button class="btn primario grande" id="r-crear"><i data-ic="check"></i> Crear mi cuenta</button>
-        <button class="btn grande" id="r-ejemplo"><i data-ic="eye"></i> Ver primero con datos de ejemplo</button>
-        <button class="btn texto oculto" id="r-volver">Volver al panel</button>
-      </div>
-      <div class="separador">¿Tienes dudas?</div>
+      <h2>Iniciar sesión</h2>
+      <p class="muted">Entra con el usuario y la contraseña que te dio el administrador.</p>
+      <form id="login" autocomplete="on">
+        <label class="campo">Usuario<input id="l-usuario" autocomplete="username" autocapitalize="none" placeholder="Ej. rosa"></label>
+        <label class="campo">Contraseña<input id="l-clave" type="password" autocomplete="current-password"></label>
+        <div id="l-error" class="alerta oculto"></div>
+        <div class="acciones">
+          <button class="btn primario grande" type="submit"><i data-ic="user"></i> Entrar</button>
+        </div>
+      </form>
+      <div class="separador">¿Quieres una cuenta o tienes dudas?</div>
       <a class="btn grande" id="r-contacto" target="_blank" rel="noopener"><i data-ic="headset"></i> Comunicarse con nosotros</a>
     </div>
   </section>
@@ -59,6 +48,7 @@
       <div class="marca">
         <span class="logo"><span class="punto"><i data-ic="sparkles"></i></span> Tikay</span>
         <div class="quien" id="quien"></div>
+        <button class="btn texto" id="salir" title="Cerrar sesión" aria-label="Cerrar sesión" style="padding:6px"><i data-ic="logout"></i></button>
       </div>
       <nav class="menu">
         <button data-vista="servicios" class="activo"><i data-ic="briefcase"></i>Servicios</button>
@@ -111,14 +101,22 @@
         <div class="cabecera"><h2>Ajustes</h2></div>
 
         <div class="seccion">
-          <h3><i data-ic="user"></i> Cuenta</h3>
-          <label class="campo">Emprendedora activa
+          <h3><i data-ic="user"></i> Mi cuenta</h3>
+          <p class="muted" id="a-sesion"></p>
+          <label class="campo solo-admin">Negocio que estoy editando
             <select id="a-perfil"></select>
           </label>
           <div class="acciones dos">
-            <button class="btn" id="a-nueva"><i data-ic="plus"></i> Registrar otra</button>
-            <button class="btn rojo" id="a-borrar-perfil"><i data-ic="trash"></i> Eliminar cuenta</button>
+            <button class="btn" id="a-mi-clave"><i data-ic="shield"></i> Cambiar contraseña</button>
+            <button class="btn" id="a-salir"><i data-ic="logout"></i> Cerrar sesión</button>
           </div>
+        </div>
+
+        <div class="seccion solo-admin">
+          <h3><i data-ic="users"></i> Usuarios</h3>
+          <p class="muted">Solo el administrador puede crear cuentas. Cada emprendedora entra con su usuario y ve solo su negocio.</p>
+          <div id="a-usuarios" class="lista" style="grid-template-columns:1fr"></div>
+          <div class="acciones"><button class="btn primario" id="a-nuevo-usuario"><i data-ic="plus"></i> Crear usuario</button></div>
         </div>
 
         <div class="seccion">
@@ -171,7 +169,7 @@
 
         <div class="acciones" style="margin:-4px 0 18px"><button class="btn primario grande" id="a-guardar"><i data-ic="check"></i> Guardar cambios</button></div>
 
-        <div class="seccion">
+        <div class="seccion solo-admin">
           <h3><i data-ic="mic"></i> Voz e inteligencia artificial</h3>
           <p class="muted">Pegue una o varias claves gratis, una por línea. Si una se acaba, la app usa la siguiente. Sin claves, la voz funciona con Chrome.</p>
           <label class="campo">Claves de Groq<textarea id="a-groq" placeholder="gsk_..."></textarea>
@@ -193,7 +191,7 @@
           </div>
         </div>
 
-        <div class="seccion">
+        <div class="seccion solo-admin">
           <h3><i data-ic="headset"></i> Soporte</h3>
           <label class="campo">WhatsApp del equipo de apoyo<input id="a-soporte" inputmode="tel" placeholder="51900000000">
             <div class="ayuda">Lo usa el botón "Comunicarse con nosotros".</div></label>
@@ -203,7 +201,7 @@
           </div>
         </div>
 
-        <div class="seccion">
+        <div class="seccion solo-admin">
           <h3><i data-ic="cloud"></i> Datos y respaldo</h3>
           <div class="estado" id="estado-fb"></div>
           <div class="acciones">

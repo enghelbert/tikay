@@ -322,6 +322,7 @@ $('#compartir-wa').onclick = () => {
 // ============================================================
 function pintarAjustes() {
   const p = perfil(), a = db.ajustes;
+  pintarUsuarios();
   $('#a-perfil').innerHTML = Object.values(db.perfiles).map(x => `<option value="${x.id}" ${x.id === p.id ? 'selected' : ''}>${esc(x.nombre)} · ${esc(RUBRO[x.rubro] || x.rubro)}</option>`).join('');
   $('#a-nombre').value = p.nombre; $('#a-rubro').value = p.rubro; $('#a-whatsapp').value = p.whatsapp;
   $('#a-zona').value = p.zona; $('#a-horario').value = p.horario || ''; $('#a-lema').value = p.lema;
@@ -396,54 +397,138 @@ $('#a-guardar').onclick = async () => {
     } catch (e) { console.warn(e); }
   }
 };
-$('#a-borrar-perfil').onclick = async () => {
-  const p = perfil();
-  if (Object.keys(db.perfiles).length < 2) return aviso('Debe quedar al menos una cuenta.');
-  if (!(await confirmar(`¿Eliminar la cuenta de ${p.nombre} con todos sus servicios y pedidos?`, 'Sí, eliminar'))) return;
-  delete db.perfiles[p.id];
-  db.activa = Object.keys(db.perfiles)[0];
-  await guardar(false); pintar(); aviso('Cuenta eliminada');
-};
+// ============================================================
+//  SESIÓN Y USUARIOS (solo el admin crea cuentas)
+// ============================================================
+const SESION = 'tikay_sesion';
+const usuarioActual = () => db.usuarios.find(u => u.id === localStorage.getItem(SESION));
+const esAdmin = () => usuarioActual()?.rol === 'admin';
 
-// ============================================================
-//  REGISTRO
-// ============================================================
-function mostrarRegistro(desdePanel) {
+function mostrarLogin() {
+  $('#modales').innerHTML = '';
   $('#registro').classList.remove('oculto');
   $('#app').classList.add('oculto');
-  $('#r-ejemplo').classList.toggle('oculto', !!desdePanel);
-  $('#r-volver').classList.toggle('oculto', !desdePanel);
   $('#r-contacto').href = enlaceSoporte();
-  ['nombre', 'whatsapp', 'zona'].forEach(k => $('#r-' + k).value = '');
+  $('#l-clave').value = '';
+  $('#l-error').classList.add('oculto');
+  speechSynthesis?.cancel();
   scrollTo(0, 0);
 }
-function cerrarRegistro() {
-  db.ajustes.registrado = true; guardar(false);
+function entrar(u) {
+  localStorage.setItem(SESION, u.id);
+  if (u.rol !== 'admin' && u.perfil && db.perfiles[u.perfil]) db.activa = u.perfil;
+  document.body.classList.toggle('no-admin', u.rol !== 'admin');
   $('#registro').classList.add('oculto');
   $('#app').classList.remove('oculto');
-  pintar();
+  guardar(false); ir('servicios');
 }
-$('#a-nueva').onclick = () => mostrarRegistro(true);
-$('#r-volver').onclick = cerrarRegistro;
-$('#r-ejemplo').onclick = cerrarRegistro;
-$('#r-crear').onclick = async () => {
-  const nombre = $('#r-nombre').value.trim();
-  let wa = $('#r-whatsapp').value.replace(/\D/g, '');
-  if (!nombre) return aviso('Escriba su nombre');
-  if (wa.length < 9) return aviso('Escriba su número de WhatsApp');
-  if (wa.length === 9) wa = '51' + wa;
-  let id = nombre.split(' ')[0].toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '') || 'emp';
-  while (db.perfiles[id]) id += Math.floor(Math.random() * 9);
-  db.perfiles[id] = TK.normalizarPerfil({
-    id, nombre, rubro: $('#r-rubro').value, whatsapp: wa, zona: $('#r-zona').value.trim(),
-    pago: $('#r-pago').value, lema: '', foto: '', pagoQr: '', tema: 'marino'
-  });
-  db.activa = id;
-  await guardar();
-  cerrarRegistro(); ir('servicios');
-  aviso('Cuenta creada. Ahora agregue sus servicios.', 3500);
-  hablar(`Bienvenida ${nombre.split(' ')[0]}. Ahora agregue sus servicios con el botón de voz.`);
+function cerrarSesion() {
+  localStorage.removeItem(SESION);
+  aviso('Sesión cerrada');
+  mostrarLogin();
+}
+$('#login').onsubmit = async e => {
+  e.preventDefault();
+  const nombre = $('#l-usuario').value.trim().toLowerCase();
+  const u = db.usuarios.find(x => x.usuario.toLowerCase() === nombre);
+  let ok = false;
+  try { ok = u && u.clave === await TK.hash($('#l-clave').value); } catch (err) { console.warn(err); }
+  if (!ok) {
+    $('#l-error').textContent = 'Usuario o contraseña incorrectos.';
+    $('#l-error').classList.remove('oculto');
+    return;
+  }
+  entrar(u);
+  hablar(`Bienvenida ${u.nombre.split(' ')[0]}.`);
 };
+$('#salir').onclick = cerrarSesion;
+$('#a-salir').onclick = cerrarSesion;
+
+function pintarUsuarios() {
+  const u = usuarioActual();
+  $('#a-sesion').textContent = u ? `Entraste como ${u.usuario} (${u.rol === 'admin' ? 'administrador' : 'emprendedora'}).` : '';
+  if (!esAdmin()) return;
+  $('#a-usuarios').innerHTML = db.usuarios.map(x => `
+    <div class="fila-item" data-u="${x.id}">
+      <div class="info">
+        <div class="titulo">${esc(x.nombre)}</div>
+        <div class="sub">Usuario: ${esc(x.usuario)} · ${x.rol === 'admin' ? 'Administrador' : esc(db.perfiles[x.perfil]?.nombre || 'sin negocio')}</div>
+      </div>${IC('chevron')}
+    </div>`).join('');
+  $('#a-usuarios').querySelectorAll('[data-u]').forEach(el => el.onclick = () => {
+    const x = db.usuarios.find(y => y.id === el.dataset.u);
+    const botones = [{ texto: IC('shield') + ' Cambiar contraseña', accion: () => cambiarClave(x) }];
+    if (x.perfil) botones.push({ texto: IC('pencil') + ' Editar su negocio', accion: () => { db.activa = x.perfil; guardar(false); pintar(); aviso('Editando a ' + x.nombre); } });
+    if (x.id !== usuarioActual().id) botones.push({ texto: IC('trash') + ' Eliminar usuario', clase: 'rojo', accion: () => eliminarUsuario(x) });
+    opciones(x.nombre, botones);
+  });
+}
+function cambiarClave(x) {
+  const m = modal(`<h2>${IC('shield')} Nueva contraseña</h2><p class="muted">Para ${esc(x.nombre)} (${esc(x.usuario)})</p>
+    <label class="campo">Contraseña nueva<input type="password" name="c1" autocomplete="new-password"></label>
+    <label class="campo">Repetir contraseña<input type="password" name="c2" autocomplete="new-password"></label>
+    <div class="acciones dos"><button class="btn" data-x>Cancelar</button><button class="btn primario" data-ok>${IC('check')} Guardar</button></div>`);
+  m.querySelector('[data-x]').onclick = m.cerrar;
+  m.querySelector('[data-ok]').onclick = async () => {
+    const c1 = m.querySelector('[name=c1]').value, c2 = m.querySelector('[name=c2]').value;
+    if (c1.length < 4) return aviso('Use al menos 4 caracteres');
+    if (c1 !== c2) return aviso('Las contraseñas no son iguales');
+    x.clave = await TK.hash(c1); await guardar(false); m.cerrar(); aviso('Contraseña cambiada');
+  };
+}
+$('#a-mi-clave').onclick = () => cambiarClave(usuarioActual());
+async function eliminarUsuario(x) {
+  const borrarNegocio = x.perfil && db.perfiles[x.perfil];
+  if (!(await confirmar(`¿Eliminar a ${x.nombre}${borrarNegocio ? ' con su negocio, servicios y pedidos' : ''}?`, 'Sí, eliminar'))) return;
+  db.usuarios = db.usuarios.filter(y => y.id !== x.id);
+  if (borrarNegocio && Object.keys(db.perfiles).length > 1) {
+    delete db.perfiles[x.perfil];
+    if (TK.fb.listo) TK.fb.db.collection('emprendedoras').doc(x.perfil).delete().catch(() => {});
+    if (db.activa === x.perfil) db.activa = Object.keys(db.perfiles)[0];
+  }
+  await guardar(false); pintar(); aviso('Usuario eliminado');
+}
+$('#a-nuevo-usuario').onclick = () => {
+  const m = modal(`<h2>${IC('users')} Crear usuario</h2>
+    <p class="muted">Se crea su cuenta y su página de servicios.</p>
+    <label class="campo">Nombre completo<input name="nombre" placeholder="Elena Huamán"></label>
+    <div class="fila">
+      <label class="campo">Usuario<input name="usuario" autocapitalize="none" placeholder="elena"></label>
+      <label class="campo">Contraseña<input name="clave" type="text" placeholder="mínimo 4"></label>
+    </div>
+    <label class="campo">Tipo de cuenta<select name="rol"><option value="emprendedora">Emprendedora</option><option value="admin">Administrador</option></select></label>
+    <div id="nu-negocio">
+      <label class="campo">¿Qué ofrece?<select name="rubro"><option value="limpieza">Limpieza</option><option value="cocina">Cocina</option><option value="ambos">Limpieza y cocina</option></select></label>
+      <label class="campo">WhatsApp<input name="whatsapp" inputmode="tel" placeholder="987 654 321"></label>
+      <label class="campo">Zonas donde trabaja<input name="zona" placeholder="Wanchaq, San Sebastián"></label>
+      <label class="campo">Cobra con<select name="pago"><option>Yape</option><option>Plin</option><option>Yape y Plin</option><option value="">Solo efectivo</option></select></label>
+    </div>
+    <div class="acciones dos"><button class="btn" data-x>Cancelar</button><button class="btn primario" data-ok>${IC('check')} Crear</button></div>`);
+  const q = n => m.querySelector(`[name=${n}]`);
+  q('nombre').oninput = () => { if (!q('usuario').dataset.tocado) q('usuario').value = q('nombre').value.split(' ')[0].toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, ''); };
+  q('usuario').oninput = () => q('usuario').dataset.tocado = 1;
+  q('rol').onchange = () => m.querySelector('#nu-negocio').classList.toggle('oculto', q('rol').value === 'admin');
+  m.querySelector('[data-x]').onclick = m.cerrar;
+  m.querySelector('[data-ok]').onclick = async () => {
+    const nombre = q('nombre').value.trim(), usuario = q('usuario').value.trim().toLowerCase(), clave = q('clave').value;
+    if (!nombre || !usuario) return aviso('Falta el nombre o el usuario');
+    if (clave.length < 4) return aviso('La contraseña debe tener al menos 4 caracteres');
+    if (db.usuarios.some(u => u.usuario === usuario)) return aviso('Ese usuario ya existe');
+    const nuevo = { id: 'u-' + TK.uid(), usuario, nombre, rol: q('rol').value, perfil: '', clave: await TK.hash(clave) };
+    if (nuevo.rol === 'emprendedora') {
+      let wa = q('whatsapp').value.replace(/\D/g, ''); if (wa.length === 9) wa = '51' + wa;
+      let id = usuario.replace(/[^a-z0-9]/g, '') || 'emp';
+      while (db.perfiles[id]) id += Math.floor(Math.random() * 9);
+      db.perfiles[id] = TK.normalizarPerfil({ id, nombre, rubro: q('rubro').value, whatsapp: wa, zona: q('zona').value.trim(), pago: q('pago').value, lema: '', foto: '', pagoQr: '' });
+      nuevo.perfil = id; db.activa = id;
+    }
+    db.usuarios.push(nuevo);
+    await guardar(); m.cerrar(); pintar();
+    aviso(`Usuario creado: ${usuario} / ${clave}`, 5000);
+  };
+};
+
+
 const lineas = s => s.split(/[\n,]/).map(x => x.trim()).filter(Boolean);
 $('#a-guardar-ia').onclick = () => {
   const a = db.ajustes;
@@ -478,6 +563,7 @@ $('#a-importar').onchange = async e => {
     const nuevo = JSON.parse(await e.target.files[0].text());
     if (!nuevo.perfiles) throw new Error('archivo no válido');
     db.perfiles = nuevo.perfiles; db.activa = nuevo.activa;
+    if (nuevo.usuarios) db.usuarios = nuevo.usuarios;
     await guardar(); pintar(); aviso('Copia cargada');
   } catch (err) { aviso('No se pudo cargar: ' + err.message); }
 };
@@ -575,9 +661,40 @@ async function procesar(texto) {
     case 'eliminar_servicio': { const s = buscarServ(r.servicio); if (s) eliminarServicio(s); else aviso('No encontré ese servicio'); break; }
     case 'agregar_pedido': ir('pedidos'); formPedido(null, r.pedido); break;
     case 'editar_pedido': { const x = p.pedidos.find(y => y.id === r.pedido?.id); ir('pedidos'); x ? formPedido(x, r.pedido) : formPedido(null, r.pedido); break; }
-    default: aviso(r.respuesta || TK.resumenVoz(p), 5000);
+    case 'navegar': {
+      const v = ['servicios', 'pedidos', 'qr', 'ajustes'].includes(r.vista) ? r.vista : 'servicios';
+      ir(v); hablar(r.respuesta || { servicios: 'Sus servicios.', pedidos: 'Sus pedidos.', qr: 'Su código QR.', ajustes: 'Ajustes.' }[v]); return;
+    }
+    case 'cerrar_sesion': hablar('Hasta luego.'); cerrarSesion(); return;
+    case 'abrir_pagina': open(urlCliente(), '_blank'); break;
+    case 'compartir_qr': $('#compartir-wa').click(); break;
+    case 'imprimir_cartel': ir('qr'); setTimeout(() => $('#imprimir-cartel').click(), 300); break;
+    case 'marcar_pagado': {
+      const x = p.pedidos.find(y => y.id === r.pedido?.id);
+      if (!x) { aviso('No encontré ese pedido'); hablar('No encontré ese pedido.'); return; }
+      x.estado = 'pagado'; await guardar(false); ir('pedidos'); aviso(`${x.cliente}: pagado`);
+      hablar(r.respuesta || `Listo, ${x.cliente} ya pagó.`); return;
+    }
+    case 'eliminar_pedido': {
+      const x = p.pedidos.find(y => y.id === r.pedido?.id);
+      ir('pedidos');
+      if (!x) { aviso('No encontré ese pedido'); hablar('No encontré ese pedido.'); return; }
+      hablar(`¿Seguro que quiere borrar el pedido de ${x.cliente}?`);
+      if (await confirmar(`¿Eliminar el pedido de ${x.cliente}?`)) { p.pedidos = p.pedidos.filter(y => y.id !== x.id); await guardar(false); pintar(); aviso('Pedido eliminado'); }
+      return;
+    }
+    case 'ayuda': {
+      const ej = ['Agrega limpieza de alfombras, 40 soles', 'Tengo pedido el sábado con la señora Ana, 80 soles', 'Ver mis pedidos', 'La señora Ana ya me pagó', '¿Cuánto gané este mes?', 'Muestra mi QR', 'Abre mi página', 'Cerrar sesión'];
+      const m = modal(`<h2>${IC('mic')} Puede decir</h2><div class="lista" style="grid-template-columns:1fr">${ej.map(e => `<div class="fila-item" style="cursor:default">«${e}»</div>`).join('')}</div>
+        <div class="acciones"><button class="btn primario" data-x>Entendido</button></div>`);
+      m.querySelector('[data-x]').onclick = m.cerrar;
+      hablar('Puede agregar servicios y pedidos, ver sus pedidos, marcar quién ya pagó, ver su QR o cerrar sesión.'); return;
+    }
+    default:
+      if (r.vista === 'pedidos') ir('pedidos');
+      aviso(r.respuesta || TK.resumenVoz(p), 5000);
   }
-  hablar(r.respuesta || (r.accion === 'consulta' ? TK.resumenVoz(p) : 'Revise y toque Confirmar.'));
+  hablar(r.respuesta || (r.accion === 'consulta' ? TK.resumenVoz(p) : /^(agregar|editar)/.test(r.accion || '') ? 'Revise y toque Confirmar.' : 'Listo.'));
 }
 
 // ============================================================
@@ -585,7 +702,7 @@ async function procesar(texto) {
 // ============================================================
 TK.pintarIconos();
 estadoVoz();
-if (!db.ajustes.registrado) mostrarRegistro(false); else pintar();
+if (usuarioActual()) entrar(usuarioActual()); else mostrarLogin();
 TK.iniciarFirebase(true).then(ok => {
   if (ok) { guardar(); if (vista === 'ajustes') pintar(); }
 });

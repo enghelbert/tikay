@@ -164,6 +164,21 @@ TK.ejemplo = function () {
   };
 };
 
+// ---------- Usuarios (solo el admin crea cuentas) ----------
+// Contraseñas por defecto: admin / tikay2026 · rosa / rosa123 · juana / juana123
+TK.usuariosEjemplo = function () {
+  return [
+    { id: 'admin', usuario: 'admin', nombre: 'Administrador', rol: 'admin', perfil: '', clave: 'b0ff85933dfcca2b9f7f4c266ee1954a07bc8d6cdb83c5062b0137b81aa9796a' },
+    { id: 'u-rosa', usuario: 'rosa', nombre: 'Rosa Quispe', rol: 'emprendedora', perfil: 'rosa', clave: '1b7ba2af2df40dc23c9e2620daa561a5202219a165368797fb26798c743048fc' },
+    { id: 'u-juana', usuario: 'juana', nombre: 'Juana Mamani', rol: 'emprendedora', perfil: 'juana', clave: '0597f25fa7f347ec5e47af6da34ec63bbd1474f5838f807f540de06317aaff9e' }
+  ];
+};
+TK.hash = async function (texto) {
+  const datos = new TextEncoder().encode('tikay:' + texto);
+  const h = await crypto.subtle.digest('SHA-256', datos);
+  return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join('');
+};
+
 // fechas de ejemplo relativas a hoy
 TK.hoyISO = (d = new Date()) => {
   const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
@@ -184,10 +199,12 @@ TK.cargar = function () {
       const db = JSON.parse(raw);
       db.ajustes = Object.assign(TK.ejemplo().ajustes, db.ajustes || {});
       Object.keys(db.perfiles).forEach(k => db.perfiles[k] = TK.normalizarPerfil(db.perfiles[k]));
+      if (!db.usuarios) db.usuarios = TK.usuariosEjemplo().filter(u => !u.perfil || db.perfiles[u.perfil]);
       return db;
     }
   } catch (e) { console.warn(e); }
   const db = fechasEjemplo(TK.ejemplo());
+  db.usuarios = TK.usuariosEjemplo();
   Object.keys(db.perfiles).forEach(k => db.perfiles[k] = TK.normalizarPerfil(db.perfiles[k]));
   return db;
 };

@@ -1,4 +1,4 @@
-# Tikay · Servicios de limpieza y cocina
+# Tikay Clean · Servicios de limpieza y cocina
 
 App web gratuita para emprendedoras de **limpieza y cocina**. Funciona en celular y computadora, se instala desde Chrome como una app y no necesita Android Studio.
 

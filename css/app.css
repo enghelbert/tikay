@@ -267,3 +267,8 @@ label.campo { display: block; margin: 14px 0 0; font-weight: 600; font-size: .88
 
 /* Usuarios sin permiso de admin */
 body.no-admin .solo-admin { display: none !important; }
+
+/* Logo Tikay Clean */
+.logo-img { width: 30px; height: 30px; border-radius: 8px; }
+.logo-clean { font-weight: 500; opacity: .75; }
+.pie .logo-img { display: inline-block; width: 18px; height: 18px; vertical-align: -4px; }

@@ -1,5 +1,5 @@
 // Service worker simple: primero internet, si no hay, usa lo guardado.
-const CACHE = 'tikay-v1';
+const CACHE = 'tikay-clean-v2';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {

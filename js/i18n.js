@@ -21,7 +21,7 @@ TK.T = {
     pagar: 'Cómo pagar', efectivo: 'O en efectivo al terminar el trabajo.', escanea: 'Escanea con tu app de',
     opiniones: 'Opiniones de clientes', escuchar: 'Escuchar', zona: 'Zona', elegirDia: '¿Qué día?', hora: 'Hora (opcional)',
     enviar: 'Enviar por WhatsApp', cancelar: 'Cancelar', direccion: 'Dirección o referencia (opcional)',
-    noEncontrado: 'No encontramos a esta emprendedora.', hecho: 'Hecho con Tikay · gratis',
+    noEncontrado: 'No encontramos a esta emprendedora.', hecho: 'Hecho con Tikay Clean · gratis',
     u: { trabajo: 'por trabajo', hora: 'por hora', 'día': 'por día', plato: 'por plato', persona: 'por persona', docena: 'por docena' },
     d: { lunes: 'Lun', martes: 'Mar', 'miércoles': 'Mié', jueves: 'Jue', viernes: 'Vie', 'sábado': 'Sáb', domingo: 'Dom' }
   },
@@ -32,7 +32,7 @@ TK.T = {
     pagar: 'How to pay', efectivo: 'Or cash when the job is done.', escanea: 'Scan with your app:',
     opiniones: 'Customer reviews', escuchar: 'Listen', zona: 'Area', elegirDia: 'Which day?', hora: 'Time (optional)',
     enviar: 'Send on WhatsApp', cancelar: 'Cancel', direccion: 'Address or landmark (optional)',
-    noEncontrado: 'We could not find this entrepreneur.', hecho: 'Made with Tikay · free',
+    noEncontrado: 'We could not find this entrepreneur.', hecho: 'Made with Tikay Clean · free',
     u: { trabajo: 'per job', hora: 'per hour', 'día': 'per day', plato: 'per plate', persona: 'per person', docena: 'per dozen' },
     d: { lunes: 'Mon', martes: 'Tue', 'miércoles': 'Wed', jueves: 'Thu', viernes: 'Fri', 'sábado': 'Sat', domingo: 'Sun' }
   },
@@ -43,7 +43,7 @@ TK.T = {
     pagar: 'Imaynata qullqichay', efectivo: 'Utaq qullqiwan, llamk\'ay tukukuptin.', escanea: 'App-ykiwan qhaway:',
     opiniones: 'Rantiqkunaq rimasqan', escuchar: 'Uyariy', zona: 'Llaqta', elegirDia: '¿Ima p\'unchaw?', hora: 'Hora (munaspa)',
     enviar: 'WhatsApp-pi apachiy', cancelar: 'Saqiy', direccion: 'Maypi tiyanki (munaspa)',
-    noEncontrado: 'Mana tarinchikchu.', hecho: 'Tikaywan ruwasqa · mana qullqiyuq',
+    noEncontrado: 'Mana tarinchikchu.', hecho: 'Tikay Cleanwan ruwasqa · mana qullqiyuq',
     u: { trabajo: 'llamk\'aymanta', hora: 'horamanta', 'día': 'p\'unchawmanta', plato: 'platomanta', persona: 'runamanta', docena: 'docenamanta' },
     d: { lunes: 'Killa', martes: 'Atipa', 'miércoles': 'Quyllur', jueves: 'Illapa', viernes: 'Ch\'aska', 'sábado': 'K\'uychi', domingo: 'Inti' }
   },
@@ -54,7 +54,7 @@ TK.T = {
     pagar: 'Como pagar', efectivo: 'Ou em dinheiro ao terminar o trabalho.', escanea: 'Escaneie com o app:',
     opiniones: 'Opiniões de clientes', escuchar: 'Ouvir', zona: 'Região', elegirDia: 'Qual dia?', hora: 'Hora (opcional)',
     enviar: 'Enviar pelo WhatsApp', cancelar: 'Cancelar', direccion: 'Endereço ou referência (opcional)',
-    noEncontrado: 'Não encontramos esta empreendedora.', hecho: 'Feito com Tikay · grátis',
+    noEncontrado: 'Não encontramos esta empreendedora.', hecho: 'Feito com Tikay Clean · grátis',
     u: { trabajo: 'por serviço', hora: 'por hora', 'día': 'por dia', plato: 'por prato', persona: 'por pessoa', docena: 'por dúzia' },
     d: { lunes: 'Seg', martes: 'Ter', 'miércoles': 'Qua', jueves: 'Qui', viernes: 'Sex', 'sábado': 'Sáb', domingo: 'Dom' }
   },
@@ -65,7 +65,7 @@ TK.T = {
     pagar: 'Comment payer', efectivo: 'Ou en espèces à la fin du travail.', escanea: 'Scannez avec l\'app :',
     opiniones: 'Avis des clients', escuchar: 'Écouter', zona: 'Zone', elegirDia: 'Quel jour ?', hora: 'Heure (facultatif)',
     enviar: 'Envoyer sur WhatsApp', cancelar: 'Annuler', direccion: 'Adresse ou repère (facultatif)',
-    noEncontrado: 'Entrepreneuse introuvable.', hecho: 'Fait avec Tikay · gratuit',
+    noEncontrado: 'Entrepreneuse introuvable.', hecho: 'Fait avec Tikay Clean · gratuit',
     u: { trabajo: 'par prestation', hora: 'de l\'heure', 'día': 'par jour', plato: 'par assiette', persona: 'par personne', docena: 'la douzaine' },
     d: { lunes: 'Lun', martes: 'Mar', 'miércoles': 'Mer', jueves: 'Jeu', viernes: 'Ven', 'sábado': 'Sam', domingo: 'Dim' }
   },
@@ -76,7 +76,7 @@ TK.T = {
     pagar: 'Bezahlung', efectivo: 'Oder bar nach getaner Arbeit.', escanea: 'Mit der App scannen:',
     opiniones: 'Kundenmeinungen', escuchar: 'Anhören', zona: 'Gebiet', elegirDia: 'Welcher Tag?', hora: 'Uhrzeit (optional)',
     enviar: 'Per WhatsApp senden', cancelar: 'Abbrechen', direccion: 'Adresse oder Hinweis (optional)',
-    noEncontrado: 'Unternehmerin nicht gefunden.', hecho: 'Erstellt mit Tikay · kostenlos',
+    noEncontrado: 'Unternehmerin nicht gefunden.', hecho: 'Erstellt mit Tikay Clean · kostenlos',
     u: { trabajo: 'pro Auftrag', hora: 'pro Stunde', 'día': 'pro Tag', plato: 'pro Teller', persona: 'pro Person', docena: 'pro Dutzend' },
     d: { lunes: 'Mo', martes: 'Di', 'miércoles': 'Mi', jueves: 'Do', viernes: 'Fr', 'sábado': 'Sa', domingo: 'So' }
   }

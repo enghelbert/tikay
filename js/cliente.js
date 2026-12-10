@@ -35,7 +35,7 @@ function pintar() {
   if (!p) { $('#pagina').innerHTML = `<p style="text-align:center;padding:60px">${t('noEncontrado')}</p>`; return; }
   TK.aplicarTema(p.tema);
   $('#marca').innerHTML = `${TK.icRubro(p.rubro)} ${esc(p.nombre)}`;
-  const contactoMsg = encodeURIComponent(`Hola ${p.nombre.split(' ')[0]}, vi tu página Tikay y tengo una consulta.` + (lang !== 'es' ? ` (Hablo ${NOMBRE_IDIOMA_ES[lang]})` : ''));
+  const contactoMsg = encodeURIComponent(`Hola ${p.nombre.split(' ')[0]}, vi tu página Tikay Clean y tengo una consulta.` + (lang !== 'es' ? ` (Hablo ${NOMBRE_IDIOMA_ES[lang]})` : ''));
   const diasTxt = s => (s.dias || []).map(d => t('d')[d] || d).join(' · ');
   const titulo = trPerfil('titulo') || t(p.rubro);
   const pagoTxt = [p.pago, p.efectivo !== false ? t('efectivo') : ''].filter(Boolean);
@@ -122,7 +122,7 @@ function pintar() {
       </div>
     </section>
 
-    <div class="pie">${esc(p.nombre)} · ${t('hecho')}</div>
+    <div class="pie">${esc(p.nombre)} · <img class="logo-img" src="img/logo.svg" alt=""> ${t('hecho')}</div>
     <a class="flotante" href="${waBase()}${contactoMsg}" target="_blank" rel="noopener">${IC('chat')} ${t('consultas')}</a>`;
 
   document.querySelectorAll('[data-reservar]').forEach(b => b.onclick = () => reservar(p.servicios.find(s => s.id === b.dataset.reservar)));
@@ -167,7 +167,7 @@ function reservar(s) {
     const d = fecha ? new Date(fecha + 'T12:00:00') : null;
     const diaTxt = d ? `${TK.DIAS[(d.getDay() + 6) % 7]} ${fecha.split('-').reverse().join('/')}` : '';
     const msg = [
-      `Hola ${p.nombre.split(' ')[0]}, vi tu página Tikay.`,
+      `Hola ${p.nombre.split(' ')[0]}, vi tu página Tikay Clean.`,
       `Quiero reservar: *${s.nombre}* (S/ ${s.precio} por ${s.unidad}).`,
       diaTxt ? `Día: ${diaTxt}${hora ? ' a las ' + hora : ''}` : '',
       dir ? `Dirección: ${dir}` : '',

@@ -355,7 +355,7 @@ function pintarTemas(actual) {
 }
 function enlaceSoporte() {
   const n = (db.ajustes.soporteWhatsapp || '').replace(/\D/g, '');
-  const txt = encodeURIComponent('Hola, quisiera información sobre Tikay para mi negocio de servicios.');
+  const txt = encodeURIComponent('Hola, quisiera información sobre Tikay Clean para mi negocio de servicios.');
   return n ? `https://wa.me/${n}?text=${txt}` : '#';
 }
 function abrirSoporte(e) {

@@ -704,6 +704,6 @@ TK.pintarIconos();
 estadoVoz();
 if (usuarioActual()) entrar(usuarioActual()); else mostrarLogin();
 TK.iniciarFirebase(true).then(ok => {
-  if (ok) { guardar(); if (vista === 'ajustes') pintar(); }
+  if (ok) { TK.guardarLocal(db); Object.values(db.perfiles).forEach(x => TK.publicar(x).catch(e => console.warn(x.id, e.message))); if (vista === 'ajustes') pintar(); }
 });
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});

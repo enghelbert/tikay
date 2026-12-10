@@ -164,6 +164,85 @@ TK.ejemplo = function () {
   };
 };
 
+// ---------- Servicios de ejemplo extra (versión 2) ----------
+TK.EJEMPLOS_V = 2;
+TK.serviciosExtra = {
+  rosa: [
+    { id: 's4', nombre: 'Limpieza profunda o post obra', precio: 150, unidad: 'trabajo',
+      incluye: 'Retiro de polvo de obra, pintura y cemento. Vidrios, pisos y baños a fondo.',
+      dias: ['sábado', 'domingo'], zona: '', foto: '',
+      tr: {
+        en: { nombre: 'Deep or post-construction cleaning', incluye: 'Removal of construction dust, paint and cement. Thorough windows, floors and bathrooms.' },
+        qu: { nombre: 'Ukhunchasqa pichay', incluye: 'Wasi ruwaypa ñut\'u allpanta, pinturata, cementota horqoy. Ventana, pampa, baño allinta.' },
+        pt: { nombre: 'Limpeza pesada ou pós-obra', incluye: 'Remoção de pó de obra, tinta e cimento. Vidros, pisos e banheiros a fundo.' },
+        fr: { nombre: 'Nettoyage en profondeur ou après travaux', incluye: 'Poussière de chantier, peinture et ciment. Vitres, sols et salles de bain à fond.' },
+        de: { nombre: 'Grund- oder Baureinigung', incluye: 'Entfernung von Baustaub, Farbe und Zement. Fenster, Böden und Bäder gründlich.' }
+      } },
+    { id: 's5', nombre: 'Limpieza de oficinas y hostales', precio: 18, unidad: 'hora',
+      incluye: 'Escritorios, habitaciones, baños y áreas comunes. Puede ser diario o semanal.',
+      dias: ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], zona: '', foto: '',
+      tr: {
+        en: { nombre: 'Office and hostel cleaning', incluye: 'Desks, rooms, bathrooms and common areas. Daily or weekly.' },
+        qu: { nombre: 'Oficina, hostal pichay', incluye: 'Mesakuna, cuartokuna, baño, llapanpaq kaqkuna. Sapa p\'unchaw utaq sapa semana.' },
+        pt: { nombre: 'Limpeza de escritórios e hostels', incluye: 'Mesas, quartos, banheiros e áreas comuns. Diária ou semanal.' },
+        fr: { nombre: 'Nettoyage de bureaux et auberges', incluye: 'Bureaux, chambres, salles de bain et parties communes. Quotidien ou hebdomadaire.' },
+        de: { nombre: 'Reinigung von Büros und Hostels', incluye: 'Schreibtische, Zimmer, Bäder und Gemeinschaftsräume. Täglich oder wöchentlich.' }
+      } },
+    { id: 's6', nombre: 'Lavado de alfombras y muebles', precio: 60, unidad: 'trabajo',
+      incluye: 'Lavado de sofá de 3 cuerpos o alfombra mediana con productos que no dañan la tela.',
+      dias: ['miércoles', 'viernes', 'sábado'], zona: '', foto: '',
+      tr: {
+        en: { nombre: 'Carpet and upholstery washing', incluye: '3-seat sofa or medium carpet, with fabric-safe products.' },
+        qu: { nombre: 'Alfombra, tiyana t\'aqsay', incluye: 'Kinsa runapaq sofa utaq chawpi alfombra, mana p\'achata waqllichiq hampikunawan.' },
+        pt: { nombre: 'Lavagem de tapetes e estofados', incluye: 'Sofá de 3 lugares ou tapete médio, com produtos que não danificam o tecido.' },
+        fr: { nombre: 'Lavage de tapis et canapés', incluye: 'Canapé 3 places ou tapis moyen, avec des produits sans danger pour le tissu.' },
+        de: { nombre: 'Teppich- und Polsterreinigung', incluye: '3-Sitzer-Sofa oder mittlerer Teppich, mit stoffschonenden Mitteln.' }
+      } }
+  ],
+  juana: [
+    { id: 'c4', nombre: 'Desayunos para hostales', precio: 8, unidad: 'persona',
+      incluye: 'Pan, huevo, fruta, jugo natural y mate de coca o café. Desde 10 personas.',
+      dias: ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'], zona: '', foto: '',
+      tr: {
+        en: { nombre: 'Breakfast for hostels', incluye: 'Bread, eggs, fruit, fresh juice and coca tea or coffee. From 10 people.' },
+        qu: { nombre: 'Hostalpaq tutamanta mikhuy', incluye: 'T\'anta, runtu, ruru, jugo, kuka mati utaq café. Chunka runamanta.' },
+        pt: { nombre: 'Café da manhã para hostels', incluye: 'Pão, ovo, fruta, suco natural e chá de coca ou café. A partir de 10 pessoas.' },
+        fr: { nombre: 'Petits-déjeuners pour auberges', incluye: 'Pain, œuf, fruits, jus frais et maté de coca ou café. À partir de 10 personnes.' },
+        de: { nombre: 'Frühstück für Hostels', incluye: 'Brot, Ei, Obst, frischer Saft und Koka-Tee oder Kaffee. Ab 10 Personen.' }
+      } },
+    { id: 'c5', nombre: 'Postres y tortas por encargo', precio: 45, unidad: 'trabajo',
+      incluye: 'Torta de chocolate o tres leches para 15 personas. Pedir con 2 días de anticipación.',
+      dias: ['miércoles', 'jueves', 'viernes', 'sábado'], zona: '', foto: '',
+      tr: {
+        en: { nombre: 'Desserts and cakes to order', incluye: 'Chocolate or tres leches cake for 15 people. Order 2 days ahead.' },
+        qu: { nombre: 'Misk\'i mikhuykuna, tortakuna', incluye: 'Chocolate utaq kinsa lechi torta, 15 runapaq. Iskay p\'unchaw ñawpaqta mañakuy.' },
+        pt: { nombre: 'Sobremesas e bolos por encomenda', incluye: 'Bolo de chocolate ou três leites para 15 pessoas. Pedir com 2 dias de antecedência.' },
+        fr: { nombre: 'Desserts et gâteaux sur commande', incluye: 'Gâteau au chocolat ou tres leches pour 15 personnes. Commander 2 jours avant.' },
+        de: { nombre: 'Desserts und Torten auf Bestellung', incluye: 'Schoko- oder Tres-Leches-Torte für 15 Personen. 2 Tage vorher bestellen.' }
+      } },
+    { id: 'c6', nombre: 'Menú semanal para llevar', precio: 55, unidad: 'persona',
+      incluye: '5 almuerzos de lunes a viernes, con sopa y segundo. Se recoge o se entrega cerca.',
+      dias: ['lunes', 'martes', 'miércoles', 'jueves', 'viernes'], zona: '', foto: '',
+      tr: {
+        en: { nombre: 'Weekly take-away menu', incluye: '5 lunches Monday to Friday, with soup and main dish. Pick-up or nearby delivery.' },
+        qu: { nombre: 'Semana mikhuy apakunapaq', incluye: 'Pichqa chawpi p\'unchaw mikhuy, lunesmanta viernes kama, lawayuq, iskay kaqniyuq.' },
+        pt: { nombre: 'Cardápio semanal para viagem', incluye: '5 almoços de segunda a sexta, com sopa e prato principal. Retirada ou entrega perto.' },
+        fr: { nombre: 'Menu de la semaine à emporter', incluye: '5 déjeuners du lundi au vendredi, avec soupe et plat. À retirer ou livré à proximité.' },
+        de: { nombre: 'Wochenmenü zum Mitnehmen', incluye: '5 Mittagessen Montag bis Freitag, mit Suppe und Hauptgericht. Abholung oder Lieferung in der Nähe.' }
+      } }
+  ]
+};
+// Agrega los servicios de ejemplo que falten, sin borrar nada
+TK.completarEjemplos = function (db) {
+  Object.entries(TK.serviciosExtra).forEach(([pid, lista]) => {
+    const p = db.perfiles[pid];
+    if (!p) return;
+    lista.forEach(s => { if (!p.servicios.some(x => x.id === s.id)) p.servicios.push(JSON.parse(JSON.stringify(s))); });
+  });
+  db.versionEjemplos = TK.EJEMPLOS_V;
+  return db;
+};
+
 // ---------- Usuarios (solo el admin crea cuentas) ----------
 // Contraseñas por defecto: admin / tikay2026 · rosa / rosa123 · juana / juana123
 TK.usuariosEjemplo = function () {
@@ -200,11 +279,13 @@ TK.cargar = function () {
       db.ajustes = Object.assign(TK.ejemplo().ajustes, db.ajustes || {});
       Object.keys(db.perfiles).forEach(k => db.perfiles[k] = TK.normalizarPerfil(db.perfiles[k]));
       if (!db.usuarios) db.usuarios = TK.usuariosEjemplo().filter(u => !u.perfil || db.perfiles[u.perfil]);
+      if ((db.versionEjemplos || 1) < TK.EJEMPLOS_V) { TK.completarEjemplos(db); TK.guardarLocal(db); }
       return db;
     }
   } catch (e) { console.warn(e); }
   const db = fechasEjemplo(TK.ejemplo());
   db.usuarios = TK.usuariosEjemplo();
+  TK.completarEjemplos(db);
   Object.keys(db.perfiles).forEach(k => db.perfiles[k] = TK.normalizarPerfil(db.perfiles[k]));
   return db;
 };

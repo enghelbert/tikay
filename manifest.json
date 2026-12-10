@@ -1,0 +1,13 @@
+{
+  "name": "Tikay · Mi negocio de servicios",
+  "short_name": "Tikay",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#faf6f1",
+  "theme_color": "#a4135d",
+  "lang": "es-PE",
+  "icons": [
+    { "src": "img/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tikay · Mi negocio</title>
+  <meta name="theme-color" content="#a4135d">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="img/icono.svg">
+  <link rel="apple-touch-icon" href="img/icono-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <!-- ===== Barra superior con el menú ===== -->
+  <header class="top">
+    <div class="marca">
+      <b>🌸 Tikay</b>
+      <span id="quien"></span>
+    </div>
+    <nav class="menu">
+      <button data-vista="servicios" class="activo"><span class="ico">🧹</span>Servicios</button>
+      <button data-vista="pedidos"><span class="ico">📅</span>Pedidos</button>
+      <button data-vista="qr"><span class="ico">🔳</span>Mi QR</button>
+      <button data-vista="ajustes"><span class="ico">⚙️</span>Ajustes</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== MIS SERVICIOS ===== -->
+    <section id="v-servicios">
+      <div class="cabecera">
+        <h2>Mis servicios</h2>
+        <button class="btn primario" id="nuevo-servicio">➕ Agregar</button>
+      </div>
+      <div class="lista" id="lista-servicios"></div>
+    </section>
+
+    <!-- ===== PEDIDOS / AGENDA ===== -->
+    <section id="v-pedidos" class="oculto">
+      <div class="metricas" id="metricas"></div>
+      <div class="cabecera">
+        <h2>Mi agenda</h2>
+        <button class="btn primario" id="nuevo-pedido">➕ Pedido</button>
+      </div>
+      <table class="tabla" id="tabla-pedidos"></table>
+      <div class="lista solo-cel" id="lista-pedidos"></div>
+    </section>
+
+    <!-- ===== MI QR ===== -->
+    <section id="v-qr" class="oculto">
+      <h2>Mi QR para clientes</h2>
+      <div class="qr-caja">
+        <div id="qr"></div>
+        <div class="url" id="url-cliente"></div>
+        <div id="aviso-qr"></div>
+        <div class="acciones" style="width:100%;max-width:420px">
+          <a class="btn verde grande" id="abrir-pagina" target="_blank">👀 Ver mi página</a>
+          <button class="btn borde grande" id="descargar-qr">⬇️ Descargar QR</button>
+          <button class="btn borde grande" id="imprimir-cartel">🖨️ Imprimir cartel</button>
+          <button class="btn wa grande" id="compartir-wa">📲 Compartir por WhatsApp</button>
+        </div>
+      </div>
+      <div id="cartel"></div>
+    </section>
+
+    <!-- ===== AJUSTES ===== -->
+    <section id="v-ajustes" class="oculto">
+      <div class="seccion">
+        <h3>👩 Emprendedora</h3>
+        <label class="campo">Elegir emprendedora
+          <select id="a-perfil"></select>
+        </label>
+        <label class="campo">Nombre<input id="a-nombre"></label>
+        <label class="campo">Qué ofrece
+          <select id="a-rubro">
+            <option value="limpieza">Limpieza</option>
+            <option value="cocina">Cocina</option>
+            <option value="ambos">Limpieza y cocina</option>
+          </select>
+        </label>
+        <label class="campo">WhatsApp (con 51 adelante)<input id="a-whatsapp" inputmode="tel" placeholder="51987654321"></label>
+        <label class="campo">Zonas donde trabaja<input id="a-zona"></label>
+        <label class="campo">Frase de presentación<textarea id="a-lema"></textarea></label>
+        <label class="campo">Su foto<input type="file" accept="image/*" id="a-foto"></label>
+        <img id="a-foto-previa" class="foto-previa oculto" alt="">
+        <div class="fila">
+          <label class="campo">Cobra con
+            <select id="a-pago"><option>Yape</option><option>Plin</option><option>Yape y Plin</option><option value="">Solo efectivo</option></select>
+          </label>
+          <label class="campo">Foto de su QR de pago<input type="file" accept="image/*" id="a-pagoqr"></label>
+        </div>
+        <img id="a-pagoqr-previa" class="foto-previa oculto" alt="">
+        <label class="campo">Opiniones de clientes (una por línea)<textarea id="a-opiniones"></textarea></label>
+        <div class="acciones dos">
+          <button class="btn borde" id="a-nueva">➕ Nueva emprendedora</button>
+          <button class="btn verde" id="a-guardar">✅ Guardar</button>
+        </div>
+      </div>
+
+      <div class="seccion">
+        <h3>🎤 Voz e inteligencia artificial (gratis)</h3>
+        <p class="muted">Pegue una o varias claves, una por línea. Si una se acaba, la app usa la siguiente. Sin claves igual funciona con la voz de Chrome.</p>
+        <label class="campo">Claves de Groq (console.groq.com)<textarea id="a-groq" placeholder="gsk_..."></textarea></label>
+        <label class="campo">Claves de Gemini (aistudio.google.com)<textarea id="a-gemini" placeholder="AIza..."></textarea></label>
+        <details>
+          <summary class="muted">Modelos (avanzado)</summary>
+          <label class="campo">Groq voz<input id="a-m-whisper"></label>
+          <label class="campo">Groq texto<input id="a-m-chat"></label>
+          <label class="campo">Gemini<input id="a-m-gemini"></label>
+        </details>
+        <div class="estado-ia" id="estado-ia"></div>
+        <div class="interruptor">Mostrar botón de voz <input type="checkbox" id="a-voz"></div>
+        <div class="interruptor">Leer respuestas en voz alta <input type="checkbox" id="a-hablar"></div>
+        <div class="acciones dos">
+          <button class="btn borde" id="a-probar">🧪 Probar claves</button>
+          <button class="btn verde" id="a-guardar-ia">✅ Guardar</button>
+        </div>
+      </div>
+
+      <div class="seccion">
+        <h3>☁️ Datos</h3>
+        <p id="estado-fb" class="muted"></p>
+        <div class="acciones">
+          <button class="btn borde" id="a-publicar">☁️ Publicar ahora</button>
+          <button class="btn borde" id="a-exportar">💾 Guardar copia (archivo)</button>
+          <label class="btn borde">📂 Cargar copia<input type="file" accept=".json" id="a-importar" hidden></label>
+          <button class="btn rojo" id="a-reiniciar">↩️ Volver a los datos de ejemplo</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Botón de voz, siempre abajo ===== -->
+  <div class="voz" id="caja-voz">
+    <div class="escuchado" id="escuchado"></div>
+    <button id="btn-voz" aria-label="Mantén presionado y habla">
+      <span class="mic">🎤</span><span id="txt-voz">Mantén presionado y habla</span>
+    </button>
+  </div>
+
+  <div id="modales"></div>
+
+  <!-- Firebase gratis (plan Spark). Solo se usa si llenas js/firebase-config.js -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/vendor/qrcode.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

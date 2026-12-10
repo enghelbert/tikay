@@ -22,12 +22,17 @@ TK.ejemplo = function () {
       groqWhisper: 'whisper-large-v3-turbo',
       geminiModel: 'gemini-2.5-flash',
       mostrarVoz: true,
-      hablarRespuestas: true
+      hablarRespuestas: true,
+      soporteWhatsapp: '',
+      registrado: false
     },
     perfiles: {
       rosa: {
         id: 'rosa',
         nombre: 'Rosa Quispe',
+        titulo: 'Limpieza de casas con confianza',
+        horario: 'Lunes a sábado, 7:00 a 17:00',
+        tema: 'marino',
         rubro: 'limpieza',
         whatsapp: '51987654321',
         zona: 'Cusco: Wanchaq, San Sebastián, Centro',
@@ -92,6 +97,9 @@ TK.ejemplo = function () {
       juana: {
         id: 'juana',
         nombre: 'Juana Mamani',
+        titulo: 'Comida casera cusqueña por encargo',
+        horario: 'Todos los días, 8:00 a 20:00',
+        tema: 'terracota',
         rubro: 'cocina',
         whatsapp: '51912345678',
         zona: 'Cusco: Santiago, San Jerónimo, Centro',
@@ -175,10 +183,21 @@ TK.cargar = function () {
     if (raw) {
       const db = JSON.parse(raw);
       db.ajustes = Object.assign(TK.ejemplo().ajustes, db.ajustes || {});
+      Object.keys(db.perfiles).forEach(k => db.perfiles[k] = TK.normalizarPerfil(db.perfiles[k]));
       return db;
     }
   } catch (e) { console.warn(e); }
-  return fechasEjemplo(TK.ejemplo());
+  const db = fechasEjemplo(TK.ejemplo());
+  Object.keys(db.perfiles).forEach(k => db.perfiles[k] = TK.normalizarPerfil(db.perfiles[k]));
+  return db;
+};
+// Completa campos nuevos en perfiles antiguos
+TK.normalizarPerfil = function (p) {
+  return Object.assign({
+    titulo: '', horario: '', tema: 'marino', portada: '', efectivo: true,
+    mostrarPrecios: true, mostrarOpiniones: true, mostrarPasos: true, idiomaInicial: '',
+    lemaTr: {}, opiniones: [], servicios: [], pedidos: []
+  }, p);
 };
 TK.guardarLocal = function (db) { localStorage.setItem(KEY, JSON.stringify(db)); };
 

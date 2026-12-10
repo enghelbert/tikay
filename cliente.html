@@ -4,18 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Tikay · Servicios</title>
-  <meta name="theme-color" content="#a4135d">
+  <meta name="theme-color" content="#1f3a5f">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="icon" href="img/icono.svg">
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-  <nav class="idiomas" id="idiomas"></nav>
-  <main id="pagina" style="padding-bottom:20px"><p class="muted" style="text-align:center;padding:40px">⏳</p></main>
+  <header class="barra-cliente"><div class="dentro">
+    <div class="nombre-neg" id="marca"></div>
+    <label class="selector-idioma"><span id="ic-idioma"></span><select id="idioma" aria-label="Idioma"></select></label>
+  </div></header>
+  <div id="pagina"><p class="muted" style="text-align:center;padding:60px">…</p></div>
   <div id="modales"></div>
 
   <!-- Firebase gratis (solo lectura). Sin config, lee los datos de este navegador. -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/iconos.js"></script>
   <script src="js/firebase-config.js"></script>
   <script src="js/store.js"></script>
   <script src="js/i18n.js"></script>

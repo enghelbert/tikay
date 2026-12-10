@@ -3,139 +3,226 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Tikay · Mi negocio</title>
-  <meta name="theme-color" content="#a4135d">
+  <title>Tikay · Panel</title>
+  <meta name="theme-color" content="#1f3a5f">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="img/icono.svg">
   <link rel="apple-touch-icon" href="img/icono-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-  <!-- ===== Barra superior con el menú ===== -->
-  <header class="top">
-    <div class="marca">
-      <b>🌸 Tikay</b>
-      <span id="quien"></span>
+  <!-- ===== REGISTRO (primera vez o nueva emprendedora) ===== -->
+  <section id="registro" class="registro oculto">
+    <div class="lado">
+      <div class="logo" style="color:#fff"><span class="punto" style="background:#fff;color:var(--p)"><i data-ic="sparkles"></i></span> Tikay</div>
+      <h1 style="margin-top:28px">Tu negocio de servicios, en tu celular</h1>
+      <p>Publica tus servicios de limpieza o cocina, recibe reservas por WhatsApp y lleva tu agenda hablando.</p>
+      <ul>
+        <li><i data-ic="qr"></i> Un QR con tu catálogo en 6 idiomas</li>
+        <li><i data-ic="mic"></i> Agrega servicios y pedidos con tu voz</li>
+        <li><i data-ic="wallet"></i> Cobra con Yape, Plin o efectivo</li>
+        <li><i data-ic="shield"></i> Gratis, sin comisiones</li>
+      </ul>
     </div>
-    <nav class="menu">
-      <button data-vista="servicios" class="activo"><span class="ico">🧹</span>Servicios</button>
-      <button data-vista="pedidos"><span class="ico">📅</span>Pedidos</button>
-      <button data-vista="qr"><span class="ico">🔳</span>Mi QR</button>
-      <button data-vista="ajustes"><span class="ico">⚙️</span>Ajustes</button>
-    </nav>
-  </header>
-
-  <main>
-    <!-- ===== MIS SERVICIOS ===== -->
-    <section id="v-servicios">
-      <div class="cabecera">
-        <h2>Mis servicios</h2>
-        <button class="btn primario" id="nuevo-servicio">➕ Agregar</button>
+    <div class="form">
+      <h2>Crear mi cuenta</h2>
+      <p class="muted">Solo toma un minuto. Puedes cambiar todo después en Ajustes.</p>
+      <label class="campo">Nombre completo<input id="r-nombre" autocomplete="name" placeholder="Ej. Rosa Quispe"></label>
+      <label class="campo">¿Qué servicio ofreces?
+        <select id="r-rubro">
+          <option value="limpieza">Limpieza</option>
+          <option value="cocina">Cocina</option>
+          <option value="ambos">Limpieza y cocina</option>
+        </select>
+      </label>
+      <label class="campo">Número de WhatsApp<input id="r-whatsapp" inputmode="tel" autocomplete="tel" placeholder="987 654 321">
+        <div class="ayuda">Aquí te llegarán las reservas de tus clientes.</div></label>
+      <label class="campo">Zonas donde trabajas<input id="r-zona" placeholder="Ej. Wanchaq, San Sebastián"></label>
+      <label class="campo">¿Cómo te pagan?
+        <select id="r-pago"><option>Yape</option><option>Plin</option><option>Yape y Plin</option><option value="">Solo efectivo</option></select>
+      </label>
+      <div class="acciones">
+        <button class="btn primario grande" id="r-crear"><i data-ic="check"></i> Crear mi cuenta</button>
+        <button class="btn grande" id="r-ejemplo"><i data-ic="eye"></i> Ver primero con datos de ejemplo</button>
+        <button class="btn texto oculto" id="r-volver">Volver al panel</button>
       </div>
-      <div class="lista" id="lista-servicios"></div>
-    </section>
+      <div class="separador">¿Tienes dudas?</div>
+      <a class="btn grande" id="r-contacto" target="_blank" rel="noopener"><i data-ic="headset"></i> Comunicarse con nosotros</a>
+    </div>
+  </section>
 
-    <!-- ===== PEDIDOS / AGENDA ===== -->
-    <section id="v-pedidos" class="oculto">
-      <div class="metricas" id="metricas"></div>
-      <div class="cabecera">
-        <h2>Mi agenda</h2>
-        <button class="btn primario" id="nuevo-pedido">➕ Pedido</button>
+  <div id="app">
+    <!-- ===== Barra superior con el menú ===== -->
+    <header class="top">
+      <div class="marca">
+        <span class="logo"><span class="punto"><i data-ic="sparkles"></i></span> Tikay</span>
+        <div class="quien" id="quien"></div>
       </div>
-      <table class="tabla" id="tabla-pedidos"></table>
-      <div class="lista solo-cel" id="lista-pedidos"></div>
-    </section>
+      <nav class="menu">
+        <button data-vista="servicios" class="activo"><i data-ic="briefcase"></i>Servicios</button>
+        <button data-vista="pedidos"><i data-ic="calendar"></i>Pedidos</button>
+        <button data-vista="qr"><i data-ic="qr"></i>Mi QR</button>
+        <button data-vista="ajustes"><i data-ic="sliders"></i>Ajustes</button>
+      </nav>
+    </header>
 
-    <!-- ===== MI QR ===== -->
-    <section id="v-qr" class="oculto">
-      <h2>Mi QR para clientes</h2>
-      <div class="qr-caja">
-        <div id="qr"></div>
-        <div class="url" id="url-cliente"></div>
-        <div id="aviso-qr"></div>
-        <div class="acciones" style="width:100%;max-width:420px">
-          <a class="btn verde grande" id="abrir-pagina" target="_blank">👀 Ver mi página</a>
-          <button class="btn borde grande" id="descargar-qr">⬇️ Descargar QR</button>
-          <button class="btn borde grande" id="imprimir-cartel">🖨️ Imprimir cartel</button>
-          <button class="btn wa grande" id="compartir-wa">📲 Compartir por WhatsApp</button>
+    <main>
+      <!-- ===== MIS SERVICIOS ===== -->
+      <section id="v-servicios">
+        <div class="cabecera">
+          <h2>Mis servicios</h2>
+          <button class="btn primario" id="nuevo-servicio"><i data-ic="plus"></i> Agregar</button>
         </div>
-      </div>
-      <div id="cartel"></div>
-    </section>
+        <div class="lista" id="lista-servicios"></div>
+      </section>
 
-    <!-- ===== AJUSTES ===== -->
-    <section id="v-ajustes" class="oculto">
-      <div class="seccion">
-        <h3>👩 Emprendedora</h3>
-        <label class="campo">Elegir emprendedora
-          <select id="a-perfil"></select>
-        </label>
-        <label class="campo">Nombre<input id="a-nombre"></label>
-        <label class="campo">Qué ofrece
-          <select id="a-rubro">
-            <option value="limpieza">Limpieza</option>
-            <option value="cocina">Cocina</option>
-            <option value="ambos">Limpieza y cocina</option>
-          </select>
-        </label>
-        <label class="campo">WhatsApp (con 51 adelante)<input id="a-whatsapp" inputmode="tel" placeholder="51987654321"></label>
-        <label class="campo">Zonas donde trabaja<input id="a-zona"></label>
-        <label class="campo">Frase de presentación<textarea id="a-lema"></textarea></label>
-        <label class="campo">Su foto<input type="file" accept="image/*" id="a-foto"></label>
-        <img id="a-foto-previa" class="foto-previa oculto" alt="">
-        <div class="fila">
+      <!-- ===== PEDIDOS / AGENDA ===== -->
+      <section id="v-pedidos" class="oculto">
+        <div class="metricas" id="metricas"></div>
+        <div class="cabecera">
+          <h2>Agenda</h2>
+          <button class="btn primario" id="nuevo-pedido"><i data-ic="plus"></i> Pedido</button>
+        </div>
+        <table class="tabla" id="tabla-pedidos"></table>
+        <div class="lista solo-cel" id="lista-pedidos"></div>
+      </section>
+
+      <!-- ===== MI QR ===== -->
+      <section id="v-qr" class="oculto">
+        <div class="cabecera"><h2>Mi QR para clientes</h2></div>
+        <div class="qr-caja">
+          <div id="qr"></div>
+          <div class="url" id="url-cliente"></div>
+          <div id="aviso-qr" style="max-width:460px"></div>
+          <div class="acciones" style="width:100%;max-width:420px">
+            <a class="btn primario grande" id="abrir-pagina" target="_blank"><i data-ic="eye"></i> Ver mi página</a>
+            <button class="btn grande" id="descargar-qr"><i data-ic="download"></i> Descargar QR</button>
+            <button class="btn grande" id="imprimir-cartel"><i data-ic="printer"></i> Imprimir cartel</button>
+            <button class="btn verde grande" id="compartir-wa"><i data-ic="share"></i> Compartir por WhatsApp</button>
+          </div>
+        </div>
+        <div id="cartel"></div>
+      </section>
+
+      <!-- ===== AJUSTES ===== -->
+      <section id="v-ajustes" class="oculto">
+        <div class="cabecera"><h2>Ajustes</h2></div>
+
+        <div class="seccion">
+          <h3><i data-ic="user"></i> Cuenta</h3>
+          <label class="campo">Emprendedora activa
+            <select id="a-perfil"></select>
+          </label>
+          <div class="acciones dos">
+            <button class="btn" id="a-nueva"><i data-ic="plus"></i> Registrar otra</button>
+            <button class="btn rojo" id="a-borrar-perfil"><i data-ic="trash"></i> Eliminar cuenta</button>
+          </div>
+        </div>
+
+        <div class="seccion">
+          <h3><i data-ic="briefcase"></i> Datos del negocio</h3>
+          <label class="campo">Nombre<input id="a-nombre"></label>
+          <label class="campo">Qué ofrece
+            <select id="a-rubro">
+              <option value="limpieza">Limpieza</option>
+              <option value="cocina">Cocina</option>
+              <option value="ambos">Limpieza y cocina</option>
+            </select>
+          </label>
+          <label class="campo">WhatsApp<input id="a-whatsapp" inputmode="tel" placeholder="51987654321">
+            <div class="ayuda">Con 51 adelante. Aquí llegan las reservas.</div></label>
+          <label class="campo">Zonas donde trabaja<input id="a-zona"></label>
+          <label class="campo">Horario de atención<input id="a-horario" placeholder="Lunes a sábado, 7:00 a 18:00"></label>
+          <label class="campo">Presentación<textarea id="a-lema"></textarea>
+            <div class="ayuda">Se traduce sola a 5 idiomas si hay claves de IA.</div></label>
+          <label class="campo">Foto de perfil<input type="file" accept="image/*" id="a-foto"></label>
+          <img id="a-foto-previa" class="previa cuadrada oculto" alt="">
+        </div>
+
+        <div class="seccion">
+          <h3><i data-ic="wallet"></i> Cobros</h3>
           <label class="campo">Cobra con
             <select id="a-pago"><option>Yape</option><option>Plin</option><option>Yape y Plin</option><option value="">Solo efectivo</option></select>
           </label>
-          <label class="campo">Foto de su QR de pago<input type="file" accept="image/*" id="a-pagoqr"></label>
+          <label class="campo">Imagen de su QR de Yape o Plin<input type="file" accept="image/*" id="a-pagoqr"></label>
+          <img id="a-pagoqr-previa" class="previa cuadrada oculto" alt="">
+          <div class="interruptor">Aceptar efectivo al terminar el trabajo <input type="checkbox" id="a-efectivo"></div>
         </div>
-        <img id="a-pagoqr-previa" class="foto-previa oculto" alt="">
-        <label class="campo">Opiniones de clientes (una por línea)<textarea id="a-opiniones"></textarea></label>
-        <div class="acciones dos">
-          <button class="btn borde" id="a-nueva">➕ Nueva emprendedora</button>
-          <button class="btn verde" id="a-guardar">✅ Guardar</button>
-        </div>
-      </div>
 
-      <div class="seccion">
-        <h3>🎤 Voz e inteligencia artificial (gratis)</h3>
-        <p class="muted">Pegue una o varias claves, una por línea. Si una se acaba, la app usa la siguiente. Sin claves igual funciona con la voz de Chrome.</p>
-        <label class="campo">Claves de Groq (console.groq.com)<textarea id="a-groq" placeholder="gsk_..."></textarea></label>
-        <label class="campo">Claves de Gemini (aistudio.google.com)<textarea id="a-gemini" placeholder="AIza..."></textarea></label>
-        <details>
-          <summary class="muted">Modelos (avanzado)</summary>
-          <label class="campo">Groq voz<input id="a-m-whisper"></label>
-          <label class="campo">Groq texto<input id="a-m-chat"></label>
-          <label class="campo">Gemini<input id="a-m-gemini"></label>
-        </details>
-        <div class="estado-ia" id="estado-ia"></div>
-        <div class="interruptor">Mostrar botón de voz <input type="checkbox" id="a-voz"></div>
-        <div class="interruptor">Leer respuestas en voz alta <input type="checkbox" id="a-hablar"></div>
-        <div class="acciones dos">
-          <button class="btn borde" id="a-probar">🧪 Probar claves</button>
-          <button class="btn verde" id="a-guardar-ia">✅ Guardar</button>
+        <div class="seccion">
+          <h3><i data-ic="globe"></i> Página pública</h3>
+          <label class="campo">Título de la portada<input id="a-titulo" placeholder="Limpieza profesional para tu hogar"></label>
+          <label class="campo">Imagen de portada<input type="file" accept="image/*" id="a-portada">
+            <div class="ayuda">Una foto horizontal de un trabajo bien hecho.</div></label>
+          <img id="a-portada-previa" class="previa oculto" alt="">
+          <button class="btn texto oculto" id="a-quitar-portada">Quitar imagen</button>
+          <label class="campo">Colores</label>
+          <div class="temas" id="a-temas"></div>
+          <label class="campo">Idioma inicial para turistas
+            <select id="a-idioma"><option value="">Automático (idioma del celular)</option><option value="en">Inglés</option><option value="es">Español</option></select>
+          </label>
+          <div class="interruptor">Mostrar precios <input type="checkbox" id="a-mprecios"></div>
+          <div class="interruptor">Mostrar opiniones <input type="checkbox" id="a-mopiniones"></div>
+          <div class="interruptor">Mostrar "Cómo reservar" <input type="checkbox" id="a-mpasos"></div>
+          <label class="campo">Opiniones de clientes (una por línea)<textarea id="a-opiniones"></textarea></label>
         </div>
-      </div>
 
-      <div class="seccion">
-        <h3>☁️ Datos</h3>
-        <p id="estado-fb" class="muted"></p>
-        <div class="acciones">
-          <button class="btn borde" id="a-publicar">☁️ Publicar ahora</button>
-          <button class="btn borde" id="a-exportar">💾 Guardar copia (archivo)</button>
-          <label class="btn borde">📂 Cargar copia<input type="file" accept=".json" id="a-importar" hidden></label>
-          <button class="btn rojo" id="a-reiniciar">↩️ Volver a los datos de ejemplo</button>
+        <div class="acciones" style="margin:-4px 0 18px"><button class="btn primario grande" id="a-guardar"><i data-ic="check"></i> Guardar cambios</button></div>
+
+        <div class="seccion">
+          <h3><i data-ic="mic"></i> Voz e inteligencia artificial</h3>
+          <p class="muted">Pegue una o varias claves gratis, una por línea. Si una se acaba, la app usa la siguiente. Sin claves, la voz funciona con Chrome.</p>
+          <label class="campo">Claves de Groq<textarea id="a-groq" placeholder="gsk_..."></textarea>
+            <div class="ayuda">Se crean gratis en console.groq.com/keys</div></label>
+          <label class="campo">Claves de Gemini<textarea id="a-gemini" placeholder="AIza..."></textarea>
+            <div class="ayuda">Se crean gratis en aistudio.google.com/apikey</div></label>
+          <details style="margin-top:10px">
+            <summary class="muted">Modelos (avanzado)</summary>
+            <label class="campo">Groq voz<input id="a-m-whisper"></label>
+            <label class="campo">Groq texto<input id="a-m-chat"></label>
+            <label class="campo">Gemini<input id="a-m-gemini"></label>
+          </details>
+          <div class="estado" id="estado-ia"></div>
+          <div class="interruptor">Mostrar botón de voz <input type="checkbox" id="a-voz"></div>
+          <div class="interruptor">Leer respuestas en voz alta <input type="checkbox" id="a-hablar"></div>
+          <div class="acciones dos">
+            <button class="btn" id="a-probar">Probar claves</button>
+            <button class="btn primario" id="a-guardar-ia"><i data-ic="check"></i> Guardar</button>
+          </div>
         </div>
-      </div>
-    </section>
-  </main>
 
-  <!-- ===== Botón de voz, siempre abajo ===== -->
-  <div class="voz" id="caja-voz">
-    <div class="escuchado" id="escuchado"></div>
-    <button id="btn-voz" aria-label="Mantén presionado y habla">
-      <span class="mic">🎤</span><span id="txt-voz">Mantén presionado y habla</span>
-    </button>
+        <div class="seccion">
+          <h3><i data-ic="headset"></i> Soporte</h3>
+          <label class="campo">WhatsApp del equipo de apoyo<input id="a-soporte" inputmode="tel" placeholder="51900000000">
+            <div class="ayuda">Lo usa el botón "Comunicarse con nosotros".</div></label>
+          <div class="acciones dos">
+            <button class="btn" id="a-guardar-soporte"><i data-ic="check"></i> Guardar</button>
+            <a class="btn verde" id="a-contacto" target="_blank" rel="noopener"><i data-ic="chat"></i> Comunicarse</a>
+          </div>
+        </div>
+
+        <div class="seccion">
+          <h3><i data-ic="cloud"></i> Datos y respaldo</h3>
+          <div class="estado" id="estado-fb"></div>
+          <div class="acciones">
+            <button class="btn" id="a-publicar"><i data-ic="upload"></i> Publicar ahora</button>
+            <button class="btn" id="a-exportar"><i data-ic="download"></i> Descargar copia de seguridad</button>
+            <label class="btn"><i data-ic="upload"></i> Cargar copia de seguridad<input type="file" accept=".json" id="a-importar" hidden></label>
+            <button class="btn rojo" id="a-reiniciar"><i data-ic="reset"></i> Volver a los datos de ejemplo</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== Botón de voz, siempre abajo ===== -->
+    <div class="voz" id="caja-voz">
+      <div class="escuchado" id="escuchado"></div>
+      <button id="btn-voz" aria-label="Mantén presionado y habla">
+        <span id="ic-voz"></span><span id="txt-voz">Mantén presionado y habla</span>
+      </button>
+    </div>
   </div>
 
   <div id="modales"></div>
@@ -145,6 +232,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="js/vendor/qrcode.js"></script>
+  <script src="js/iconos.js"></script>
   <script src="js/firebase-config.js"></script>
   <script src="js/store.js"></script>
   <script src="js/i18n.js"></script>
